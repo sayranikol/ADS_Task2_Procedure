@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stored Procedure - Slide Gallery</title>
+    <style>
+        /* General Page Styling */
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f8f9fa;
+            color: #212529;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden; /* Prevents horizontal scroll during animation */
+        }
+
+        h1 {
+            color: #343a40;
+            margin-bottom: 50px;
+            font-weight: 300;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+        }
+
+        /* The Grid Container */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        /* Slide-In Animation Definition */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Card Styling */
+        .card {
+            background: #ffffff;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border: 1px solid #dee2e6;
+            
+            /* Apply the animation */
+            animation: fadeInUp 0.6s ease backwards;
+        }
+
+        /* Staggered Delay (One by one entrance) */
+        .card:nth-child(1) { animation-delay: 0.1s; }
+        .card:nth-child(2) { animation-delay: 0.2s; }
+        .card:nth-child(3) { animation-delay: 0.3s; }
+        .card:nth-child(4) { animation-delay: 0.4s; }
+        .card:nth-child(5) { animation-delay: 0.5s; }
+        .card:nth-child(6) { animation-delay: 0.6s; }
+        .card:nth-child(7) { animation-delay: 0.7s; } 
+        .card:nth-child(8) { animation-delay: 0.8s; }
+
+        .card:hover {
+            transform: scale(1.02);
+            transition: transform 0.3s ease;
+            border-color: #007bff;
+        }
+
+        /* Image Styling */
+        img {
+            width: 100%;
+            height: auto;
+            border-radius: 5px;
+            display: block;
+        }
+
+        .caption {
+            margin-top: 15px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #6c757d;
+            text-align: center;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Stored Procedure Records</h1>
+
+    <div class="gallery">
+        <div class="card">
+            <img src="Output.png" alt="Get Employee">
+            <div class="caption">Store Procedure Output</div>
+        </div>
+
+        <div class="card">
+            <img src="Store Procedure Code.png" alt="Get Salary">
+            <div class="caption">Store Procedure Code</div>
+        </div>
+
+        <div class="card">
+            <img src="Store Procedure.png" alt="Get Salary Total">
+            <div class="caption">Store Procedure</div>
+        </div>
+
+    </div>
+
+</body>
+</html>
